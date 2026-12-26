@@ -12,14 +12,12 @@ import streamlit as st
 from google import genai
 from google.genai import types
 
-# Konfigurasi halaman
 st.set_page_config(
     page_title="خَرِيطَةُ الْإِمْلَاءِ — الإملاء الاختباري",
     page_icon="✍️",
     layout="centered",
 )
 
-# CSS untuk tampilan RTL (kanan ke kiri) dan nuansa warna buku
 st.markdown(
     """
     <style>
@@ -36,18 +34,63 @@ st.markdown(
         text-align: center;
         font-family: 'Cairo', sans-serif;
         box-shadow: 0 4px 10px rgba(43, 181, 160, 0.25);
-        margin-bottom: 20px;
+        margin-bottom: 18px;
     }
     .instruction-card {
         background-color: #f0faf8;
         border-right: 5px solid #2bb5a0;
         padding: 14px 18px;
         border-radius: 8px;
-        margin-bottom: 18px;
+        margin-bottom: 16px;
         direction: rtl;
         text-align: right;
         font-family: 'Cairo', sans-serif;
         color: #1f3b37;
+        line-height: 1.8;
+    }
+    .soal-box {
+        background-color: #fafcfb;
+        border: 1px solid #cce7e2;
+        border-radius: 12px;
+        padding: 16px 20px;
+        margin-bottom: 16px;
+        direction: rtl;
+        text-align: right;
+        font-family: 'Amiri', 'Cairo', serif;
+    }
+    .soal-title {
+        font-family: 'Cairo', sans-serif;
+        font-size: 16px;
+        font-weight: 700;
+        color: #1e8f7d;
+        margin-bottom: 10px;
+    }
+    .kata-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: flex-start;
+    }
+    .kata-chip {
+        background-color: #ffffff;
+        border: 1px solid #b8ddd6;
+        border-radius: 8px;
+        padding: 6px 12px;
+        font-size: 20px;
+        color: #1f2d2a;
+    }
+    .soal-item {
+        font-size: 21px;
+        line-height: 1.9;
+        color: #1f2d2a;
+        margin-bottom: 8px;
+        padding-bottom: 6px;
+        border-bottom: 1px dashed #e2eeec;
+    }
+    .soal-item:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+        padding-bottom: 0;
     }
     .stat-grid {
         display: grid;
@@ -160,17 +203,18 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-# Data khusus Imla' Ikhtibari — الباب الأول (الهمزة)
 DATA_IKHTIBARI = {
     "judul": "الإملاء الاختباري — الباب الأول (الهمزة)",
     "instruksi": (
         "اختر المستوى، واستعد للاختبار دون مراجعة القواعد أو الكتاب، "
-        "ثم اكتب ما تسمعه بدقة واضغط على زر التصحيح."
+        "اكتب ما يمليه المعلم أو ما تسمعه بدقة، أوقف التصحيح التلقائي في الهاتف، "
+        "ثم اضغط على زر التصحيح."
     ),
     "level": {
         "المستوى الأول: كلمات مفردة": {
             "tipe": "kata",
             "mode_penilaian": "per kata (15 kata)",
+            "perintah_id": "Tulis 15 kata yang didengar, pisahkan dengan spasi, koma, atau baris baru.",
             "items": [
                 "اِقْتِصَادٌ",
                 "اِسْتِقْلَالٌ",
@@ -192,6 +236,7 @@ DATA_IKHTIBARI = {
         "المستوى الثاني: جمل قصيرة": {
             "tipe": "kalimat",
             "mode_penilaian": "per nomor kalimat (7 kalimat)",
+            "perintah_id": "Tulis 7 kalimat di baris terpisah (boleh memakai nomor 1.–7. atau langsung per baris).",
             "items": [
                 "اِقْتَرَبَ اِبْنُ الْمُعَلِّمِ مِنْ شَاطِئِ الْبَحْرِ بِهُدُوءٍ.",
                 "تَسْعَى الْأُمَّةُ إِلَى تَحْقِيقِ الِاسْتِقْلَالِ وَالنُّهُوضِ بِالِاقْتِصَادِ.",
@@ -205,6 +250,7 @@ DATA_IKHTIBARI = {
         "المستوى الثالث: نصوص أكاديمية": {
             "tipe": "teks",
             "mode_penilaian": "per nomor teks/paragraf (3 teks)",
+            "perintah_id": "Tulis 3 paragraf di blok terpisah (pisahkan tiap paragraf dengan satu baris kosong / enter ganda).",
             "items": [
                 "يُمَثِّلُ اِسْتِقْلَالُ الْفِكْرِ وَالنُّهُوضُ بِالِاقْتِصَادِ رَكِيزَةً أَسَاسِيَّةً لِتَقَدُّمِ أَيِّ أُمَّةٍ. فَإِذَا اِعْتَمَدَ الْجِيلُ عَلَى الْإِخْلَاصِ وَإِنْجَازِ الْعَمَلِ بِإِتْقَانٍ، اِنْتَشَرَتِ الْأَخْلَاقُ الْكَرِيمَةُ بَيْنَ النَّاسِ. وَلِذَلِكَ يَجِبُ عَلَى كُلِّ اِبْنٍ مِنْ أَبْنَاءِ الْوَطَنِ أَنْ يَحْفَظَ لِسَانَهُ وَيُطَوِّرَ عِلْمَهُ.",
                 "عِنْدَمَا سُئِلَ الْأُسْتَاذُ عَنْ مَسْأَلَةِ تَنْظِيمِ الْوَقْتِ، أَجَابَ بِابْتِسَامَةٍ مَلِيئَةٍ بِالتَّفَاؤُلِ. وَأَوْضَحَ أَنَّ الطَّالِبَ الَّذِي يَسْعَى إِلَى الْفَائِدَةِ الْحَقِيقِيَّةِ لَا يَتْرُكُ الْأَعْمَالَ لِلْغَدِ، بَلْ يُوَازِنُ بَيْنَ الدِّرَاسَةِ وَالْحَيَاةِ الْيَوْمِيَّةِ بِمُرُوءَةٍ وَتَأَمُّلٍ.",
@@ -214,7 +260,6 @@ DATA_IKHTIBARI = {
     },
 }
 
-# Penjelasan kaidah cepat khusus Level 1 Ikhtibari
 KAIDAH_KATA = {
     "اِقْتِصَادٌ": "Hamzah Washal (tanpa kepala hamzah) karena masdar fi'il khumasi (اِقْتَصَدَ).",
     "اِسْتِقْلَالٌ": "Hamzah Washal (tanpa kepala hamzah) karena masdar fi'il sudasi (اِسْتَقَلَّ).",
@@ -244,7 +289,6 @@ PREFIX_ORDINAL_RE = re.compile(
     r"^\s*النص\s+(الأول|الاول|الثاني|الثالث)\s*[:：\-]?\s*(.*)$"
 )
 ANGKA_ARAB = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
-# Normalisasi ini HANYA untuk mencocokkan posisi kata yang salah ketik, BUKAN untuk meluluskan jawaban
 HAMZAH_SEARCH_MAP = str.maketrans(
     {"أ": "ا", "إ": "ا", "آ": "ا", "ٱ": "ا", "ؤ": "ء", "ئ": "ء", "ة": "ه", "ى": "ي"}
 )
@@ -329,7 +373,6 @@ def evaluasi_kata_lokal(items: list, jawaban_siswa: str):
     hasil_peta = {}
     used_tokens = set()
 
-    # Pass 1: cocok persis tanpa harakat (bentuk hamzah wajib tepat)
     for k_idx in range(len(items)):
         for t_idx, te in enumerate(tok_exact):
             if t_idx in used_tokens:
@@ -345,7 +388,6 @@ def evaluasi_kata_lokal(items: list, jawaban_siswa: str):
                 }
                 break
 
-    # Pass 2: cocokkan kata yang salah bentuk hamzah/ejaannya
     unmatched_keys = [i for i in range(len(items)) if i not in hasil_peta]
     for k_idx in list(unmatched_keys):
         for t_idx, ts in enumerate(tok_search):
@@ -367,7 +409,6 @@ def evaluasi_kata_lokal(items: list, jawaban_siswa: str):
                 }
                 break
 
-    # Pass 3: pencocokan mirip (typo ringan >= 0.60)
     kandidat = []
     for k_idx in unmatched_keys:
         for t_idx, ts in enumerate(tok_search):
@@ -393,7 +434,6 @@ def evaluasi_kata_lokal(items: list, jawaban_siswa: str):
             "catatan": catatan,
         }
 
-    # Sisanya dianggap tidak dijawab (salah)
     rincian = []
     for k_idx, kunci in enumerate(items):
         if k_idx in hasil_peta:
@@ -555,7 +595,6 @@ def panggil_gemini_dengan_timeout(client, prompt: str, timeout_detik: int = 20):
 
 
 def perkaya_penjelasan_dengan_ai(api_key: str, item_salah: list):
-    """Minta AI menjelaskan HANYA item salah yang benar-benar ditulis mahasiswa."""
     if not item_salah:
         return {}, None
     if is_placeholder(api_key):
@@ -671,12 +710,7 @@ def ambil_dari_gsheet(url: str, token: str):
     if is_placeholder(url):
         return None, "GSHEET_WEBAPP_URL belum diatur di Streamlit Secrets."
     try:
-        resp = requests.get(
-            url,
-            params={"token": token},
-            timeout=20,
-            allow_redirects=True,
-        )
+        resp = requests.get(url, params={"token": token}, timeout=20, allow_redirects=True)
         if resp.status_code != 200:
             return None, f"Google Sheets mengembalikan status HTTP {resp.status_code}."
         hasil = resp.json()
@@ -697,6 +731,63 @@ def tampilkan_footer():
         "</div>",
         unsafe_allow_html=True,
     )
+
+
+def tampilkan_daftar_soal(pilihan_level: str, info_level: dict):
+    tipe = info_level["tipe"]
+    items = info_level["items"]
+
+    tampilkan_kunci = st.toggle(
+        "👁️ Tampilkan Soal / Kunci Dikte (untuk dosen atau ujian mandiri)",
+        value=True,
+        help="Matikan saat ujian tertutup jika ingin menguji dikte lisan langsung.",
+    )
+    if not tampilkan_kunci:
+        st.caption("Soal disembunyikan. Dengarkan dikte dosen/audio lalu tulis jawabanmu di kotak di bawah.")
+        return
+
+    if tipe == "kata":
+        chips = "".join(
+            f"<span class='kata-chip'>{html.escape(k)}</span>" for k in items
+        )
+        st.markdown(
+            f"""
+            <div class="soal-box">
+                <div class="soal-title">{html.escape(pilihan_level)}</div>
+                <div class="kata-grid">{chips}</div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+    elif tipe == "kalimat":
+        baris_html = "".join(
+            f"<div class='soal-item'>{i}. {html.escape(k)}</div>"
+            for i, k in enumerate(items, start=1)
+        )
+        st.markdown(
+            f"""
+            <div class="soal-box">
+                <div class="soal-title">{html.escape(pilihan_level)}</div>
+                {baris_html}
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+    else:
+        label_teks = ["النص الأول", "النص الثاني", "النص الثالث"]
+        blok_html = "".join(
+            f"<div class='soal-item'><strong>{label_teks[i-1]}:</strong><br>{html.escape(k)}</div>"
+            for i, k in enumerate(items, start=1)
+        )
+        st.markdown(
+            f"""
+            <div class="soal-box">
+                <div class="soal-title">{html.escape(pilihan_level)}</div>
+                {blok_html}
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
 
 
 def halaman_admin():
@@ -857,6 +948,9 @@ def halaman_latihan():
     tipe = info_level["tipe"]
     mode_penilaian = info_level["mode_penilaian"]
 
+    st.info(f"📌 **Perintah pengerjaan:** {info_level['perintah_id']}")
+    tampilkan_daftar_soal(pilihan_level, info_level)
+
     st.caption(
         f"Penilaian: **{mode_penilaian}**. Harakat diabaikan, bentuk hamzah wajib tepat. "
         "Item yang tidak ditulis dihitung **salah**."
@@ -888,13 +982,11 @@ def halaman_latihan():
             tampilkan_footer()
             return
 
-        # 1. Penilaian instan di Python (< 0,1 detik)
         if tipe == "kata":
             rincian = evaluasi_kata_lokal(items, jawaban_siswa)
         else:
             rincian = evaluasi_kalimat_atau_teks_lokal(items, jawaban_siswa, tipe)
 
-        # 2. AI hanya dipanggil untuk menjelaskan item yang salah ditulis (bukan item benar/kosong)
         item_salah_dijawab = [
             it for it in rincian if it["status"] == "salah" and it["jawaban"] != "(Tidak dijawab)"
         ]
@@ -1018,7 +1110,6 @@ def halaman_latihan():
     tampilkan_footer()
 
 
-# Router: ?mode=admin membuka dashboard admin, selain itu langsung ke halaman Ikhtibari
 if str(st.query_params.get("mode", "")).strip().lower() == "admin":
     halaman_admin()
 else:
