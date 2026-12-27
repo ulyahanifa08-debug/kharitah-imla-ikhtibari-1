@@ -13,7 +13,7 @@ from google import genai
 from google.genai import types
 
 st.set_page_config(
-    page_title="خَرِيطَةُ الْإِمْلَاءِ — الإملاء الاختباري",
+    page_title="خَرِيطَةُ الْإِمْلَاءِ — الإملاء الاختباري (الباب الثالث)",
     page_icon="✍️",
     layout="centered",
 )
@@ -204,78 +204,64 @@ st.markdown(
 )
 
 DATA_IKHTIBARI = {
-    "judul": "الإملاء الاختباري — الباب الأول (الهمزة)",
+    "judul": "الإملاء الاختباري — الباب الثالث (الحذف والزيادة)",
     "instruksi": (
         "اختر المستوى، واستعد للاختبار دون مراجعة القواعد أو الكتاب، "
         "اكتب ما يمليه المعلم أو ما تسمعه بدقة، أوقف التصحيح التلقائي في الهاتف، "
         "ثم اضغط على زر التصحيح."
     ),
     "level": {
-        "المستوى الأول: كلمات مفردة": {
+        "المستوى الأول: كلمات وتراكيب": {
             "tipe": "kata",
-            "mode_penilaian": "per kata (15 kata)",
-            "perintah_id": "Tulis 15 kata yang didengar, pisahkan dengan spasi, koma, atau baris baru.",
+            "mode_penilaian": "per kata/frasa (10 item)",
+            "perintah_id": "Tulis 10 kata/frasa yang didengar, pisahkan dengan baris baru atau koma.",
             "items": [
-                "اِقْتِصَادٌ",
-                "اِسْتِقْلَالٌ",
-                "اِبْنٌ",
-                "إِنْجَازٌ",
-                "أَخْلَاقٌ",
-                "أُمَّةٌ",
-                "مَسْأَلَةٌ",
-                "تَفَاؤُلٌ",
-                "سُئِلَ",
-                "مُرُوءَةٌ",
-                "خَطَأٌ",
-                "تَبَاطُؤٌ",
-                "شَاطِئٌ",
-                "شَيْءٌ",
-                "بِنَاءٌ",
+                "هٰذَا",
+                "ذٰلِكَ",
+                "أُولَئِكَ",
+                "عَمْرُو بْنُ سَعِيدٍ",
+                "مَرَرْتُ بِعَمْرٍو",
+                "أُولُو الْعَزْمِ",
+                "مُعَلِّمُو الْفَصْلِ",
+                "فِئَةٌ",
+                "لَمْ يَرْجُ",
+                "يَرْجُو",
             ],
         },
         "المستوى الثاني: جمل قصيرة": {
             "tipe": "kalimat",
-            "mode_penilaian": "per nomor kalimat (7 kalimat)",
-            "perintah_id": "Tulis 7 kalimat di baris terpisah (boleh memakai nomor 1.–7. atau langsung per baris).",
+            "mode_penilaian": "per nomor kalimat (4 kalimat)",
+            "perintah_id": "Tulis 4 kalimat di baris terpisah (boleh memakai nomor 1.–4. atau langsung per baris).",
             "items": [
-                "اِقْتَرَبَ اِبْنُ الْمُعَلِّمِ مِنْ شَاطِئِ الْبَحْرِ بِهُدُوءٍ.",
-                "تَسْعَى الْأُمَّةُ إِلَى تَحْقِيقِ الِاسْتِقْلَالِ وَالنُّهُوضِ بِالِاقْتِصَادِ.",
-                "سُئِلَ الطَّالِبُ عَنْ مَسْأَلَةٍ صَعْبَةٍ فَأَجَابَ بِثِقَةٍ وَتَفَاؤُلٍ.",
-                "إِنَّ بِنَاءَ الْأَخْلَاقِ الْكَرِيمَةِ لَا يَقْبَلُ أَيَّ تَبَاطُؤٍ أَوْ إِهْمَالٍ.",
-                "لَا يُعَدُّ الْخَطَأُ عَيْبًا إِذَا صَحَّحَ الْإِنْسَانُ أَعْمَالَهُ بِمُرُوءَةٍ.",
-                "حَقَّقَ الْفَرِيقُ إِنْجَازًا كَبِيرًا رَغْمَ كُلِّ شَيْءٍ وَاجَهَهُ.",
-                "أَثْبَتَ الْبَاحِثُ أَنَّ اِحْتِرَامَ الرَّأْيِ الْآخَرِ مِفْتَاحُ النَّجَاحِ.",
+                "هٰذَا طَالِبٌ مُجْتَهِدٌ، وَذٰلِكَ أُسْتَاذُهُ فِي الْقَاعَةِ.",
+                "سَلَّمَ أُولُو الْعِلْمِ عَلَى عَمْرُو بْنِ الْعَاصِ بَعْدَ الدَّرْسِ.",
+                "الطُّلَّابُ فَهِمُوا الْقَاعِدَةَ، لٰكِنَّ بَعْضَهُمْ أَخْطَأَ فِي الشَّكْلِ.",
+                "لَا تَدْعُ إِلَّا اللّٰهَ، فَإِنَّهُ يَسْمَعُ الدُّعَاءَ.",
             ],
         },
         "المستوى الثالث: نصوص أكاديمية": {
             "tipe": "teks",
-            "mode_penilaian": "per nomor teks/paragraf (3 teks)",
-            "perintah_id": "Tulis 3 paragraf di blok terpisah (pisahkan tiap paragraf dengan satu baris kosong / enter ganda).",
+            "mode_penilaian": "per nomor teks/paragraf (2 teks)",
+            "perintah_id": "Tulis 2 paragraf di blok terpisah (pisahkan tiap paragraf dengan satu baris kosong / enter ganda).",
             "items": [
-                "يُمَثِّلُ اِسْتِقْلَالُ الْفِكْرِ وَالنُّهُوضُ بِالِاقْتِصَادِ رَكِيزَةً أَسَاسِيَّةً لِتَقَدُّمِ أَيِّ أُمَّةٍ. فَإِذَا اِعْتَمَدَ الْجِيلُ عَلَى الْإِخْلَاصِ وَإِنْجَازِ الْعَمَلِ بِإِتْقَانٍ، اِنْتَشَرَتِ الْأَخْلَاقُ الْكَرِيمَةُ بَيْنَ النَّاسِ. وَلِذَلِكَ يَجِبُ عَلَى كُلِّ اِبْنٍ مِنْ أَبْنَاءِ الْوَطَنِ أَنْ يَحْفَظَ لِسَانَهُ وَيُطَوِّرَ عِلْمَهُ.",
-                "عِنْدَمَا سُئِلَ الْأُسْتَاذُ عَنْ مَسْأَلَةِ تَنْظِيمِ الْوَقْتِ، أَجَابَ بِابْتِسَامَةٍ مَلِيئَةٍ بِالتَّفَاؤُلِ. وَأَوْضَحَ أَنَّ الطَّالِبَ الَّذِي يَسْعَى إِلَى الْفَائِدَةِ الْحَقِيقِيَّةِ لَا يَتْرُكُ الْأَعْمَالَ لِلْغَدِ، بَلْ يُوَازِنُ بَيْنَ الدِّرَاسَةِ وَالْحَيَاةِ الْيَوْمِيَّةِ بِمُرُوءَةٍ وَتَأَمُّلٍ.",
-                "إِنَّ الْكَاتِبَ الْمُتْقِنَ لَا يَخَافُ مِنَ الْخَطَأِ، بَلْ يَجْعَلُهُ دَرْسًا لِتَجَنُّبِ التَّبَاطُؤِ فِي التَّعَلُّمِ. فَكَمَا يَحْتَاجُ بِنَاءُ الْقَصْرِ الْقَرِيبِ مِنْ شَاطِئِ الْبَحْرِ إِلَى أَسَاسٍ مَتِينٍ، كَذَلِكَ لَا يَسْتَقِيمُ أَيُّ شَيْءٍ فِي الْبَحْثِ الْعِلْمِيِّ إِلَّا بِمُرَاجَعَةٍ هَادِئَةٍ وَاسْتِمْرَارٍ دَائِمٍ.",
+                "يُعَدُّ إِتْقَانُ الْحَذْفِ وَالزِّيَادَةِ مِعْيَارًا دَقِيقًا لِسَلَامَةِ الرَّسْمِ الْإِمْلَائِيِّ؛ فَفِي «عَمْرُو بْنُ الْعَاصِ» تُثْبَتُ الْوَاوُ لِلتَّفْرِيقِ عَنْ «عُمَرَ»، بَيْنَمَا تَسْقُطُ فِي النَّصْبِ نَحْوَ «رَأَيْتُ عَمْرًا»، وَتُحْذَفُ نُونُ التَّثْنِيَةِ وَالْجَمْعِ عِنْدَ الْإِضَافَةِ كَمَا فِي «مُعَلِّمُو اللُّغَةِ».",
+                "كَمَا يَقْتَضِي التَّحْرِيرُ الْعِلْمِيُّ الْتِزَامَ الأَلِفِ الْفَارِقَةِ مَعَ وَاوِ الْجَمَاعَةِ فِي «دَرَسُوا» وَ«لَمْ يَكْتُبُوا»، دُونَ إِضَافَتِهَا إِلَى الْوَاوِ الْأَصْلِيَّةِ فِي «يَسْمُو» أَوْ وَاوِ الْجَمْعِ الْمُضَافَةِ فِي «حَاضِرُو النَّدْوَةِ»، مَعَ مُرَاعَاةِ حَذْفِ حَرْفِ الْعِلَّةِ فِي الْأَفْعَالِ الْمَجْزُومَةِ مِثْلَ «لَمْ يَسْعَ».",
             ],
         },
     },
 }
 
 KAIDAH_KATA = {
-    "اِقْتِصَادٌ": "Hamzah Washal (tanpa kepala hamzah) karena masdar fi'il khumasi (اِقْتَصَدَ).",
-    "اِسْتِقْلَالٌ": "Hamzah Washal (tanpa kepala hamzah) karena masdar fi'il sudasi (اِسْتَقَلَّ).",
-    "اِبْنٌ": "Hamzah Washal (tanpa kepala hamzah) karena termasuk 10 isim khusus (الأسماء العشرة).",
-    "إِنْجَازٌ": "Hamzah Qatha' di bawah alif (إ) karena masdar fi'il ruba'i (أَنْجَزَ) berharakat kasrah.",
-    "أَخْلَاقٌ": "Hamzah Qatha' di atas alif (أ) karena jamak taksir berharakat fathah.",
-    "أُمَّةٌ": "Hamzah Qatha' di atas alif (أ) karena isim biasa berharakat dhammah.",
-    "مَسْأَلَةٌ": "Hamzah Mutawassithah di atas alif (أ) karena fathah setelah sukun (fathah lebih kuat).",
-    "تَفَاؤُلٌ": "Hamzah Mutawassithah di atas waw (ؤ) karena dhammah setelah alif mad (dhammah lebih kuat).",
-    "سُئِلَ": "Hamzah Mutawassithah di atas ya/nabirah (ئ) karena kasrah setelah dhammah (kasrah lebih kuat).",
-    "مُرُوءَةٌ": "Hamzah Mutawassithah terpisah di atas garis (ء) karena fathah setelah waw mad (kaidah khusus).",
-    "خَطَأٌ": "Hamzah Mutariffah di atas alif (أ) karena huruf sebelumnya berharakat fathah.",
-    "تَبَاطُؤٌ": "Hamzah Mutariffah di atas waw (ؤ) karena huruf sebelumnya berharakat dhammah.",
-    "شَاطِئٌ": "Hamzah Mutariffah di atas ya tanpa titik (ئ) karena huruf sebelumnya berharakat kasrah.",
-    "شَيْءٌ": "Hamzah Mutariffah terpisah di atas garis (ء) karena huruf sebelumnya ya sukun.",
-    "بِنَاءٌ": "Hamzah Mutariffah terpisah di atas garis (ء) karena huruf sebelumnya alif mad sukun.",
+    "هٰذَا": "Hadzf alif (حذف الألف) pada isim isyarah; alif tidak ditulis setelah ha' (tanpa menulis هاذا).",
+    "ذٰلِكَ": "Hadzf alif (حذف الألف) pada isim isyarah; alif tidak ditulis setelah dzal (tanpa menulis ذالك).",
+    "أُولَئِكَ": "Ziyadah waw (واو زائدة) setelah hamzah dan hadzf alif (حذف الألف) setelah lam.",
+    "عَمْرُو بْنُ سَعِيدٍ": "Waw fariqah pada عَمْرُو untuk membedakan dari عُمَر + hadzf hamzah ابْن antara dua nama diri.",
+    "مَرَرْتُ بِعَمْرٍو": "Waw pada عَمْرُو tetap ditulis saat keadaan jarr (berbeda dengan nashab عَمْرًا).",
+    "أُولُو الْعَزْمِ": "Ziyadah waw setelah hamzah + hadzf nun jamak saat idhafah (tanpa alif fariqah).",
+    "مُعَلِّمُو الْفَصْلِ": "Hadzf nun jamak mudzakkar salim karena idhafah, dan tidak diberi alif fariqah.",
+    "فِئَةٌ": "Penulisan baku kata فِئَةٌ (hamzah mutawassithah di atas nabirah karena kasrah sebelum fathah).",
+    "لَمْ يَرْجُ": "Hadzf harf 'illah (waw) karena fi'il mudhari' mu'tal akhir dalam keadaan jazm (didahului لَمْ).",
+    "يَرْجُو": "Waw asli (الواو الأصلية) pada fi'il mudhari' mu'tal akhir; tidak boleh ditambah alif fariqah.",
 }
 
 TASHKEEL_RE = re.compile(
@@ -289,7 +275,7 @@ PREFIX_ORDINAL_RE = re.compile(
     r"^\s*النص\s+(الأول|الاول|الثاني|الثالث)\s*[:：\-]?\s*(.*)$"
 )
 ANGKA_ARAB = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
-HAMZAH_SEARCH_MAP = str.maketrans(
+SEARCH_MAP = str.maketrans(
     {"أ": "ا", "إ": "ا", "آ": "ا", "ٱ": "ا", "ؤ": "ء", "ئ": "ء", "ة": "ه", "ى": "ي"}
 )
 
@@ -317,7 +303,7 @@ def hapus_harakat(teks: str) -> str:
 
 
 def bentuk_pencarian(teks: str) -> str:
-    return hapus_harakat(teks).translate(HAMZAH_SEARCH_MAP)
+    return hapus_harakat(teks).translate(SEARCH_MAP)
 
 
 def normalisasi_kalimat(teks: str) -> str:
@@ -351,7 +337,7 @@ def bandingkan_kata_kalimat(kunci: str, jawaban: str) -> str:
             lebih = " ".join(j_words[j1:j2])
             diff_list.append(f"(kelebihan: {lebih})")
     if not diff_list:
-        return "Periksa kembali penulisan huruf dan kaidah hamzah pada item ini."
+        return "Periksa kembali penulisan huruf serta kaidah hadzf dan ziyadah pada item ini."
     ringkas = "; ".join(diff_list[:6])
     if len(diff_list) > 6:
         ringkas += f"; dan {len(diff_list) - 6} bagian lainnya"
@@ -359,16 +345,25 @@ def bandingkan_kata_kalimat(kunci: str, jawaban: str) -> str:
 
 
 def evaluasi_kata_lokal(items: list, jawaban_siswa: str):
-    tokens = [
-        t.strip()
-        for t in SPLIT_KATA_RE.split(jawaban_siswa)
-        if t.strip() and not re.fullmatch(r"[\d٠-٩]+", t.strip())
-    ]
+    # Untuk level 1 Bab 3 (ada frasa berspasi), prioritaskan pemisah baris/koma jika ada.
+    if "\n" in jawaban_siswa or "،" in jawaban_siswa or "," in jawaban_siswa:
+        tokens = [
+            re.sub(r"^\s*[0-9٠-٩]+[\.\-\):：]?\s*", "", t).strip()
+            for t in re.split(r"[\n،,;؛]+", jawaban_siswa)
+            if t.strip()
+        ]
+        tokens = [t for t in tokens if t and not re.fullmatch(r"[\d٠-٩]+", t)]
+    else:
+        tokens = [
+            t.strip()
+            for t in SPLIT_KATA_RE.split(jawaban_siswa)
+            if t.strip() and not re.fullmatch(r"[\d٠-٩]+", t.strip())
+        ]
 
-    key_exact = [hapus_harakat(k) for k in items]
-    key_search = [bentuk_pencarian(k) for k in items]
-    tok_exact = [hapus_harakat(t) for t in tokens]
-    tok_search = [bentuk_pencarian(t) for t in tokens]
+    key_exact = [normalisasi_kalimat(k) for k in items]
+    key_search = [bentuk_pencarian(normalisasi_kalimat(k)) for k in items]
+    tok_exact = [normalisasi_kalimat(t) for t in tokens]
+    tok_search = [bentuk_pencarian(normalisasi_kalimat(t)) for t in tokens]
 
     hasil_peta = {}
     used_tokens = set()
@@ -415,7 +410,7 @@ def evaluasi_kata_lokal(items: list, jawaban_siswa: str):
             if t_idx in used_tokens:
                 continue
             rasio = difflib.SequenceMatcher(None, key_search[k_idx], ts).ratio()
-            if rasio >= 0.60:
+            if rasio >= 0.55:
                 kandidat.append((rasio, k_idx, t_idx))
     kandidat.sort(reverse=True)
     for _, k_idx, t_idx in kandidat:
@@ -608,10 +603,10 @@ def perkaya_penjelasan_dengan_ai(api_key: str, item_salah: list):
     )
     prompt = f"""
 Kamu adalah dosen Imla' bahasa Arab yang ramah dan ringkas.
-Berikut daftar jawaban mahasiswa yang dinilai SALAH (perbandingan tanpa harakat):
+Berikut daftar jawaban mahasiswa yang dinilai SALAH (perbandingan tanpa harakat) pada materi Bab 3: الحذف والزيادة:
 {daftar_prompt}
 
-Untuk setiap nomor, jelaskan singkat (1-2 kalimat bahasa Indonesia) letak kesalahan penulisan kata/hamzahnya (Washal, Qatha', Mutawassithah, atau Mutariffah) beserta bentuk yang benar.
+Untuk setiap nomor, jelaskan singkat (1-2 kalimat bahasa Indonesia) letak kesalahan penulisan hadzf/ziyadah-nya (hadzf alif, hadzf hamzah ibn, hadzf nun idhafah, hadzf harf 'illah, alif fariqah, atau waw 'Amr) beserta bentuk yang benar.
 Kembalikan HANYA JSON valid:
 {{
   "penjelasan": [
@@ -660,12 +655,12 @@ Kembalikan HANYA JSON valid:
 
 def buat_motivasi(persen_benar: float) -> str:
     if persen_benar >= 100:
-        return "ممتاز! Semua jawaban benar. Pertahankan ketelitianmu dalam menulis hamzah!"
+        return "ممتاز! Semua jawaban benar. Pertahankan ketelitianmu dalam kaidah hadzf dan ziyadah!"
     if persen_benar >= 70:
         return "Bagus sekali! Sedikit lagi sempurna — fokus perhatikan nomor yang masih salah dan ulangi kembali."
     if persen_benar >= 40:
-        return "Usaha yang bagus! Pelajari kembali kaidah hamzah pada nomor yang salah, lalu coba lagi."
-    return "Semangat! Perhatikan kunci jawaban dan kaidah hamzah di atas, lalu coba latihan sekali lagi."
+        return "Usaha yang bagus! Pelajari kembali kaidah al-hadzf wa az-ziyadah pada nomor yang salah, lalu coba lagi."
+    return "Semangat! Perhatikan kunci jawaban dan kaidah hadzf/ziyadah di atas, lalu coba latihan sekali lagi."
 
 
 def hitung_ringkasan(rincian: list):
@@ -739,8 +734,8 @@ def tampilkan_daftar_soal(pilihan_level: str, info_level: dict):
 
     tampilkan_kunci = st.toggle(
         "👁️ Tampilkan Soal / Kunci Dikte (untuk dosen atau ujian mandiri)",
-        value=True,
-        help="Matikan saat ujian tertutup jika ingin menguji dikte lisan langsung.",
+        value=False,
+        help="Biarkan mati saat ujian tertutup; nyalakan untuk mengecek kunci dikte.",
     )
     if not tampilkan_kunci:
         st.caption("Soal disembunyikan. Dengarkan dikte dosen/audio lalu tulis jawabanmu di kotak di bawah.")
@@ -795,7 +790,7 @@ def halaman_admin():
         """
         <div class="header-ribbon">
             <h2 style="margin:0; font-size:24px;">لوحة المتابعة — Dashboard Admin</h2>
-            <p style="margin:4px 0 0 0; font-size:14px;">الإملاء الاختباري • Rekap Jawaban &amp; Statistik Mahasiswa</p>
+            <p style="margin:4px 0 0 0; font-size:14px;">الإملاء الاختباري (الحذف والزيادة) • Rekap Jawaban &amp; Statistik Mahasiswa</p>
         </div>
         """,
         unsafe_allow_html=True,
@@ -892,225 +887,168 @@ def halaman_admin():
         use_container_width=True,
     )
 
-    csv_bytes = df_view.to_csv(index=False).encode("utf-8-sig")
+    csv_bytes = df_view[kolom_tampil].to_csv(index=False).encode("utf-8-sig")
     st.download_button(
-        label="📥 Unduh Rekap (CSV untuk Excel)",
+        label="⬇️ Unduh Rekap CSV",
         data=csv_bytes,
-        file_name="rekap_ikhtibari_kharitah_imla.csv",
+        file_name="rekap_ikhtibari_bab3_hadzf_ziyadah.csv",
         mime="text/csv",
         use_container_width=True,
     )
-
-    st.markdown("### Detail Jawaban Terbaru (Maks. 30 Data Terakhir)")
-    df_recent = df_view.iloc[::-1].head(30)
-    for _, row in df_recent.iterrows():
-        judul_exp = (
-            f"{row['Waktu']} | {row['Level']} — "
-            f"Benar: {int(row['Benar'])}/{int(row['Total'])} ({fmt_pct(row['Persen Benar'])}) | "
-            f"Salah: {int(row['Salah'])} ({fmt_pct(row['Persen Salah'])})"
-        )
-        with st.expander(judul_exp):
-            jawaban_aman = html.escape(str(row["Jawaban Mahasiswa"])).replace("\n", "<br>")
-            st.markdown(f"<div class='arabic-line'>{jawaban_aman}</div>", unsafe_allow_html=True)
-            if str(row.get("Ringkasan Evaluasi", "")).strip():
-                st.caption(f"Ringkasan: {row['Ringkasan Evaluasi']}")
-
     tampilkan_footer()
 
 
-def halaman_latihan():
+def tampilkan_hasil(ringkasan: dict):
+    st.markdown("### 📊 Hasil Koreksi")
     st.markdown(
         f"""
-        <div class="header-ribbon">
-            <h2 style="margin:0; font-size:26px;">خَرِيطَةُ الْإِمْلَاءِ</h2>
-            <p style="margin:4px 0 0 0; font-size:16px;">{DATA_IKHTIBARI['judul']}</p>
+        <div class="stat-grid">
+            <div class="stat-card">
+                <div class="stat-label">Total Item</div>
+                <div class="stat-value">{ringkasan['total']}</div>
+            </div>
+            <div class="stat-card ok">
+                <div class="stat-label">Benar</div>
+                <div class="stat-value">{ringkasan['benar']}</div>
+            </div>
+            <div class="stat-card err">
+                <div class="stat-label">Salah</div>
+                <div class="stat-value">{ringkasan['salah']}</div>
+            </div>
+            <div class="stat-card ok">
+                <div class="stat-label">% Benar</div>
+                <div class="stat-value">{fmt_pct(ringkasan['persen_benar'])}</div>
+            </div>
+            <div class="stat-card err">
+                <div class="stat-label">% Salah</div>
+                <div class="stat-value">{fmt_pct(ringkasan['persen_salah'])}</div>
+            </div>
+        </div>
+        <div class="progress-wrap">
+            <div class="progress-ok" style="width:{ringkasan['persen_benar']}%;">
+                {fmt_pct(ringkasan['persen_benar']) if ringkasan['persen_benar'] >= 12 else ''}
+            </div>
+            <div class="progress-err" style="width:{ringkasan['persen_salah']}%;">
+                {fmt_pct(ringkasan['persen_salah']) if ringkasan['persen_salah'] >= 12 else ''}
+            </div>
         </div>
         """,
         unsafe_allow_html=True,
     )
 
-    st.markdown(
-        f"""
-        <div class="instruction-card">
-            <strong>التعليمات:</strong> {DATA_IKHTIBARI['instruksi']}
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-
-    pilihan_level = st.selectbox(
-        "اختر المستوى (Pilih Level):",
-        list(DATA_IKHTIBARI["level"].keys()),
-    )
-
-    info_level = DATA_IKHTIBARI["level"][pilihan_level]
-    items = info_level["items"]
-    tipe = info_level["tipe"]
-    mode_penilaian = info_level["mode_penilaian"]
-
-    st.info(f"📌 **Perintah pengerjaan:** {info_level['perintah_id']}")
-    tampilkan_daftar_soal(pilihan_level, info_level)
-
-    st.caption(
-        f"Penilaian: **{mode_penilaian}**. Harakat diabaikan, bentuk hamzah wajib tepat. "
-        "Item yang tidak ditulis dihitung **salah**."
-    )
-
-    if tipe == "kata":
-        placeholder_teks = "اكتب الكلمات هنا (مفصولة بمسافة أو فاصلة أو سطر جديد)..."
-    elif tipe == "kalimat":
-        placeholder_teks = "اكتب كل جملة في سطر جديد هنا..."
+    if ringkasan["persen_benar"] >= 70:
+        st.success(ringkasan["motivasi"])
     else:
-        placeholder_teks = "اكتب كل نص في فقرة منفصلة هنا..."
+        st.info(ringkasan["motivasi"])
 
-    jawaban_siswa = st.text_area(
-        "اكتب إجابتك هنا (Tulis jawabanmu di sini):",
-        height=210,
-        placeholder=placeholder_teks,
-    )
-
-    if st.button(
-        "✨ تصحيح الإجابة (Koreksi Sekarang)",
-        use_container_width=True,
-        type="primary",
-    ):
-        if not jawaban_siswa.strip():
-            st.warning(
-                "الرجاء كتابة الإجابة أولاً قبل الضغط على زر التصحيح. "
-                "(Silakan tulis jawaban terlebih dahulu.)"
-            )
-            tampilkan_footer()
-            return
-
-        if tipe == "kata":
-            rincian = evaluasi_kata_lokal(items, jawaban_siswa)
-        else:
-            rincian = evaluasi_kalimat_atau_teks_lokal(items, jawaban_siswa, tipe)
-
-        item_salah_dijawab = [
-            it for it in rincian if it["status"] == "salah" and it["jawaban"] != "(Tidak dijawab)"
-        ]
-        info_ai_fallback = None
-        if item_salah_dijawab:
-            api_key = get_secret("GEMINI_API_KEY")
-            with st.spinner("Menyiapkan penjelasan kaidah hamzah dengan AI..."):
-                catatan_ai, info_ai_fallback = perkaya_penjelasan_dengan_ai(api_key, item_salah_dijawab)
-            for it in rincian:
-                if it["no"] in catatan_ai:
-                    it["catatan"] = catatan_ai[it["no"]]
-
-        hasil = hitung_ringkasan(rincian)
-
-        st.success("✅ تم التصحيح! (Selesai dikoreksi!)")
-        if info_ai_fallback:
-            st.caption(f"ℹ️ {info_ai_fallback}")
-
-        pb = hasil["persen_benar"]
-        ps = hasil["persen_salah"]
-        label_pb = fmt_pct(pb) if pb >= 14 else ""
-        label_ps = fmt_pct(ps) if ps >= 14 else ""
-
+    for it in ringkasan["rincian"]:
+        cls = "ok" if it["status"] == "benar" else "err"
+        badge = "✅ Benar" if it["status"] == "benar" else "❌ Salah"
+        catatan_html = (
+            f"<div class='note-line'><strong>Catatan:</strong> {html.escape(it['catatan'])}</div>"
+            if it.get("catatan")
+            else ""
+        )
         st.markdown(
             f"""
-            <div class="stat-grid">
-                <div class="stat-card">
-                    <div class="stat-label">Total Dinilai</div>
-                    <div class="stat-value">{hasil['total']}</div>
-                </div>
-                <div class="stat-card ok">
-                    <div class="stat-label">Benar</div>
-                    <div class="stat-value">{hasil['benar']}</div>
-                </div>
-                <div class="stat-card err">
-                    <div class="stat-label">Salah</div>
-                    <div class="stat-value">{hasil['salah']}</div>
-                </div>
-                <div class="stat-card ok">
-                    <div class="stat-label">% Kebenaran</div>
-                    <div class="stat-value">{fmt_pct(pb)}</div>
-                </div>
-                <div class="stat-card err">
-                    <div class="stat-label">% Kesalahan</div>
-                    <div class="stat-value">{fmt_pct(ps)}</div>
-                </div>
-            </div>
-            <div class="progress-wrap">
-                <div class="progress-ok" style="width:{pb}%;">{label_pb}</div>
-                <div class="progress-err" style="width:{ps}%;">{label_ps}</div>
+            <div class="item-card {cls}">
+                <div style="font-size:13px; font-weight:700; color:#333;">No. {it['no']} — {badge}</div>
+                <div class="arabic-line"><strong>النموذج:</strong> {html.escape(it['kunci'])}</div>
+                <div class="arabic-line"><strong>إجابتك:</strong> {html.escape(it['jawaban'])}</div>
+                {catatan_html}
             </div>
             """,
             unsafe_allow_html=True,
         )
 
-        st.markdown("### Rincian Koreksi")
-        daftar_nomor_salah = []
-        for item in hasil["rincian"]:
-            cls = "ok" if item["status"] == "benar" else "err"
-            ikon = "✅ Benar" if item["status"] == "benar" else "❌ Salah"
-            if item["status"] == "salah":
-                daftar_nomor_salah.append(str(item["no"]))
 
-            kunci_aman = html.escape(item["kunci"])
-            jawab_aman = html.escape(item["jawaban"])
-            catatan_aman = html.escape(item["catatan"])
-            blok_catatan = (
-                f"<div class='note-line'><strong>Catatan:</strong> {catatan_aman}</div>"
-                if catatan_aman
-                else ""
+def halaman_mahasiswa():
+    st.markdown(
+        f"""
+        <div class="header-ribbon">
+            <h2 style="margin:0; font-size:26px;">خَرِيطَةُ الْإِمْلَاءِ</h2>
+            <p style="margin:4px 0 0 0; font-size:16px;">{html.escape(DATA_IKHTIBARI['judul'])}</p>
+        </div>
+        <div class="instruction-card">
+            {html.escape(DATA_IKHTIBARI['instruksi'])}
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    opsi_level = list(DATA_IKHTIBARI["level"].keys())
+    pilihan_level = st.selectbox("Pilih Level Latihan:", opsi_level)
+    info_level = DATA_IKHTIBARI["level"][pilihan_level]
+
+    st.caption(f"Mode penilaian: **{info_level['mode_penilaian']}** • Pengiriman **anonim** (tanpa Nama/NIM).")
+    tampilkan_daftar_soal(pilihan_level, info_level)
+
+    st.info(info_level["perintah_id"])
+    jawaban_siswa = st.text_area(
+        "Tulis jawaban bahasa Arab kamu di sini:",
+        height=180 if info_level["tipe"] == "teks" else 140,
+        placeholder="اكتب إجابتك هنا...",
+        key=f"jawaban_{info_level['tipe']}",
+    )
+
+    if st.button("✅ Koreksi Jawaban", type="primary", use_container_width=True):
+        if not jawaban_siswa.strip():
+            st.warning("Silakan tulis jawaban terlebih dahulu sebelum menekan tombol koreksi.")
+            tampilkan_footer()
+            return
+
+        if info_level["tipe"] == "kata":
+            rincian = evaluasi_kata_lokal(info_level["items"], jawaban_siswa)
+        else:
+            rincian = evaluasi_kalimat_atau_teks_lokal(
+                info_level["items"], jawaban_siswa, info_level["tipe"]
             )
 
-            st.markdown(
-                f"""
-                <div class="item-card {cls}">
-                    <div class="note-line" style="margin-top:0; font-weight:700;">
-                        Nomor {item['no']} — {ikon}
-                    </div>
-                    <div class="note-line" style="margin-bottom:0; color:#667;">Kunci jawaban:</div>
-                    <div class="arabic-line">{kunci_aman}</div>
-                    <div class="note-line" style="margin-bottom:0; color:#667;">Jawabanmu:</div>
-                    <div class="arabic-line">{jawab_aman}</div>
-                    {blok_catatan}
-                </div>
-                """,
-                unsafe_allow_html=True,
-            )
+        item_salah = [r for r in rincian if r["status"] == "salah" and r["jawaban"] != "(Tidak dijawab)"]
+        gemini_api_key = get_secret("GEMINI_API_KEY")
+        if item_salah and not is_placeholder(gemini_api_key):
+            with st.spinner("Menyusun penjelasan kaidah hadzf dan ziyadah dengan AI..."):
+                penjelasan_ai, peringatan_ai = perkaya_penjelasan_dengan_ai(gemini_api_key, item_salah)
+            if peringatan_ai:
+                st.caption(f"ℹ️ {peringatan_ai}")
+            for it in rincian:
+                if it["no"] in penjelasan_ai:
+                    it["catatan"] = penjelasan_ai[it["no"]]
 
-        if hasil["motivasi"]:
-            st.info(f"💬 {hasil['motivasi']}")
+        ringkasan = hitung_ringkasan(rincian)
+        tampilkan_hasil(ringkasan)
 
-        ringkasan = (
-            "Benar semua."
-            if not daftar_nomor_salah
-            else f"Nomor salah: {', '.join(daftar_nomor_salah)}"
-        )
         gsheet_url = get_secret("GSHEET_WEBAPP_URL")
-        admin_password = get_secret("ADMIN_PASSWORD")
-        if gsheet_url and not is_placeholder(gsheet_url):
-            tersimpan, err_save = simpan_ke_gsheet(
-                gsheet_url,
-                admin_password,
-                {
-                    "bab": "1",
-                    "latihan": "ikhtibari",
-                    "level": pilihan_level,
-                    "jawaban": jawaban_siswa.strip(),
-                    "benar": hasil["benar"],
-                    "salah": hasil["salah"],
-                    "total": hasil["total"],
-                    "persen_benar": hasil["persen_benar"],
-                    "persen_salah": hasil["persen_salah"],
-                    "ringkasan": ringkasan,
-                },
-            )
-            if tersimpan:
-                st.caption("🗂️ Hasil pengerjaanmu sudah tercatat.")
+        admin_token = get_secret("ADMIN_PASSWORD")
+        if not is_placeholder(gsheet_url) and not is_placeholder(admin_token):
+            payload = {
+                "Waktu": time.strftime("%Y-%m-%d %H:%M:%S"),
+                "Latihan": "ikhtibari",
+                "Bab": "Bab 3 - Al-Hadzf wa Az-Ziyadah",
+                "Level": pilihan_level,
+                "Benar": ringkasan["benar"],
+                "Salah": ringkasan["salah"],
+                "Total": ringkasan["total"],
+                "Persen Benar": ringkasan["persen_benar"],
+                "Persen Salah": ringkasan["persen_salah"],
+                "Jawaban Mahasiswa": jawaban_siswa.strip(),
+            }
+            ok, err_gs = simpan_ke_gsheet(gsheet_url, admin_token, payload)
+            if ok:
+                st.toast("Rekap anonim tersimpan ke Google Sheets.")
             else:
-                st.caption(f"⚠️ Hasil belum tersimpan ke rekap admin: {err_save}")
+                st.caption(f"⚠️ {err_gs}")
 
     tampilkan_footer()
 
 
-if str(st.query_params.get("mode", "")).strip().lower() == "admin":
-    halaman_admin()
-else:
-    halaman_latihan()
+def main():
+    mode = st.sidebar.radio("Navigasi", ["✍️ Latihan Mahasiswa", "🔐 Dashboard Admin"])
+    if mode == "🔐 Dashboard Admin":
+        halaman_admin()
+    else:
+        halaman_mahasiswa()
+
+
+if __name__ == "__main__":
+    main()
